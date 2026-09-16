@@ -1024,6 +1024,20 @@ nav.scrolled { border-bottom-color: var(--border); }
   color: #fff;
   background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
 }
+.detail-shorts-pause-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 44px; height: 44px;
+  transform: translate(-50%, -50%) scale(0.85);
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.detail-shorts-pause-icon.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.detail-shorts-pause-icon svg { width: 18px; height: 18px; }
 
 /* ── 스크롤 타입 상세페이지 ── */
 .detail-scroll-wrap {
@@ -2225,16 +2239,25 @@ function openDetail(id) {
         video.playsInline = true;
         video.setAttribute('playsinline', '');
         video.setAttribute('webkit-playsinline', '');
-        video.controls = false; // 재생 시작 전까지는 컨트롤 UI 숨김 (로딩 중 깜빡임 방지)
+        video.controls = false; // 브라우저 네이티브 컨트롤은 절대 켜지 않음 (자체 오퍼시티/타이밍 제어)
         video.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+
+        const pauseIcon = document.createElement('div');
+        pauseIcon.className = 'detail-shorts-pause-icon';
+        pauseIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+
         item.appendChild(video);
-        const p = video.play();
-        if (p && p.then) {
-          p.then(() => { video.controls = true; })
-           .catch(() => { video.controls = true; });
-        } else {
-          video.controls = true;
-        }
+        item.appendChild(pauseIcon);
+        video.play();
+
+        // 영상 탭 = 재생/일시정지 토글, 아이콘은 우리가 만든 CSS 트랜지션으로만 나타났다 사라짐
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (video.paused) { video.play(); } else { video.pause(); }
+          pauseIcon.classList.add('show');
+          clearTimeout(pauseIcon._t);
+          pauseIcon._t = setTimeout(() => pauseIcon.classList.remove('show'), 500);
+        });
       });
       pairWrap.appendChild(item);
     });

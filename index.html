@@ -189,6 +189,13 @@ nav.scrolled { border-bottom-color: var(--border); }
 .projects-grid.grid-2col .project-thumb {
   aspect-ratio: 81/28; /* 27/14의 1.5배 가로 비율 → 다른 섹션과 높이 동일 */
 }
+/* 보정 섹션: 프로젝트 1개 → 1열로 꽉 채움 */
+.projects-grid.grid-1col {
+  grid-template-columns: 1fr;
+}
+.projects-grid.grid-1col .project-thumb {
+  aspect-ratio: 81/14; /* 27/14의 3배 가로 비율 → 다른 섹션과 높이 동일 */
+}
 /* 숏츠 카드 좌우 분할 호버 (조말론 / 딸기케이크) */
 .split-thumb { position: relative; }
 .split-zone { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 10; }
@@ -830,8 +837,9 @@ nav.scrolled { border-bottom-color: var(--border); }
 }
 @media (max-width:800px) {
   .projects-grid { grid-template-columns:repeat(2,1fr); }
-  /* 800px 이하에서는 모든 섹션이 2열이므로 병원 섹션도 기본 썸네일 비율로 복원 */
+  /* 800px 이하에서는 모든 섹션이 2열이므로 병원/보정 섹션도 기본 썸네일 비율로 복원 */
   .projects-grid.grid-2col .project-thumb { aspect-ratio: 27/14; }
+  .projects-grid.grid-1col .project-thumb { aspect-ratio: 27/14; }
   nav { padding:0 16px; }
   .nav-logo { font-size: 12px; letter-spacing: 0.04em; }
   .nav-tabs-group { gap: 14px; }
@@ -1039,6 +1047,74 @@ nav.scrolled { border-bottom-color: var(--border); }
 .detail-shorts-pause-icon.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .detail-shorts-pause-icon svg { width: 18px; height: 18px; }
 
+/* ── 보정(Before & After) 타입 상세페이지 ── */
+.detail-before-after-wrap {
+  display: flex;
+  gap: 120px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 72px 0 72px;
+  border-bottom: 1px solid var(--border);
+}
+.detail-before-after-wrap:last-child { border-bottom: none; }
+.detail-ba-compare {
+  display: flex;
+  gap: 4px;
+}
+.detail-ba-compare-item {
+  width: 300px;
+  aspect-ratio: 7/16;
+  position: relative;
+  overflow: hidden;
+  background: var(--off);
+}
+.detail-ba-compare-item img { width:100%; height:100%; object-fit:cover; display:block; }
+.detail-ba-compare-label {
+  position: absolute;
+  bottom: 12px; left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(255,255,255,0.9);
+  color: #222;
+  font-family: 'Pretendard', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 6px 14px;
+}
+.detail-ba-morph {
+  width: 480px;
+  aspect-ratio: 0.73;
+  position: relative;
+  overflow: hidden;
+  background: var(--off);
+}
+.detail-ba-morph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.detail-ba-morph img.ba-before { animation: baFadeBefore 4.2s ease-in-out infinite; }
+.detail-ba-morph img.ba-after  { animation: baFadeAfter  4.2s ease-in-out infinite; }
+@keyframes baFadeBefore {
+  0%, 42% { opacity: 1; }
+  50%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes baFadeAfter {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-ba-morph img.ba-before, .detail-ba-morph img.ba-after { animation: none; }
+  .detail-ba-morph img.ba-before { opacity: 1; }
+  .detail-ba-morph img.ba-after  { opacity: 0; }
+}
+
 /* ── 스크롤 타입 상세페이지 ── */
 .detail-scroll-wrap {
   padding: 48px 0 80px;
@@ -1097,7 +1173,7 @@ nav.scrolled { border-bottom-color: var(--border); }
     <p class="main-name">BOYOUNG KIM</p>
     <p class="main-role">Game Marketing Designer</p>
   </div>
-  <span class="slide-counter"><span id="slideNum">01</span> / 12</span>
+  <span class="slide-counter"><span id="slideNum">01</span> / 13</span>
 
   <div class="slideshow">
     <div class="slide active" data-multi="3">
@@ -1117,6 +1193,12 @@ nav.scrolled { border-bottom-color: var(--border); }
       <img src="main11-3.jpg"        class="slide-bg slide-bg-landscape multi-img" data-idx="2" alt="">
       <img src="main11-3-mobile.jpg" class="slide-bg slide-bg-portrait  multi-img" data-idx="2" alt="" style="object-fit:contain; background:#f0eee9;">
       <div class="slide-info"><div><p class="slide-title">믿음정형외과의원</p><p class="slide-tag">인스타그램 피드, 유튜브 썸네일, 옥외광고 · 2026</p></div></div>
+    </div>
+    <div class="slide">
+      <!-- PC: main-retouch.jpg (가로형) / 모바일: main-retouch-mobile.jpg (세로형) -->
+      <img src="main-retouch.jpg"        class="slide-bg slide-bg-landscape" alt="">
+      <img src="main-retouch-mobile.jpg" class="slide-bg slide-bg-portrait"  alt="" style="object-fit:contain; background:#f0eee9;">
+      <div class="slide-info"><div><p class="slide-title">웨딩 사진 보정</p><p class="slide-tag">개인 작업 · 2026</p></div></div>
     </div>
     <div class="slide">
       <!-- PC: main-shorts.jpg (가로형) / 모바일: main-shorts-mobile.jpg (세로형) -->
@@ -1180,11 +1262,11 @@ nav.scrolled { border-bottom-color: var(--border); }
 
   <div class="projects-section-divider">
     <div class="projects-section-line"></div>
-    <span class="projects-section-label">Medical Ad Design</span>
+    <span class="projects-section-label">Medical Ad & Retouching</span>
     <div class="projects-section-line"></div>
   </div>
 
-  <div class="projects-grid grid-2col">
+  <div class="projects-grid">
     <div class="project-item" onclick="openDetail(10)">
       <div class="project-thumb">
         <img src="sns1-default.jpg" class="project-img default" alt="">
@@ -1199,6 +1281,15 @@ nav.scrolled { border-bottom-color: var(--border); }
         <img src="sns2-default.jpg" class="project-img default" alt="">
         <div class="project-hover-overlay">
           <p class="project-hover-title">믿음정형외과의원</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item" onclick="openDetail(15)">
+      <div class="project-thumb">
+        <img src="retouch-thumb.jpg" class="project-img default" alt="">
+        <div class="project-hover-overlay">
+          <p class="project-hover-title">웨딩 사진 보정</p>
         </div>
       </div>
     </div>
@@ -1424,7 +1515,7 @@ nav.scrolled { border-bottom-color: var(--border); }
           <p class="detail-meta-label">제작연도</p>
           <p class="detail-meta-val" id="detail-year">2025</p>
         </div>
-        <div class="detail-meta-row">
+        <div class="detail-meta-row" id="detail-output-row">
           <p class="detail-meta-label">작업 결과물</p>
           <p class="detail-meta-val" id="detail-output">키아트 / 광고 배너 / SNS 포스터</p>
         </div>
@@ -2150,6 +2241,24 @@ const projectData = {
     ],
   },
 
+  15: {
+    genre:        "포토 리터칭",
+    title:        "웨딩 사진 보정",
+    summary:      "웨딩 촬영 사진을 대상으로 진행한 인물 보정 작업. 원본의 분위기와 인물의 개성을 살리는 자연스러운 보정에 초점을 맞춤. 개인 작업으로 진행",
+    strategy:     "<strong>1. 웨딩 촬영에 맞춘 종합 보정</strong>\n피부 톤과 잡티 정리에 더해 바디 라인 보정, 예복·드레스의 옷 주름 정리, 잔머리 등 헤어 정리까지 웨딩 사진에서 중요한 요소를 꼼꼼히 보정하되, 피부 질감과 자연스러운 실루엣은 살려 인위적이지 않은 결과물로 완성\n\n<strong>2. Before & After 비교</strong>\n보정 전후를 나란히 비교할 수 있도록 구성하고, 오른쪽에는 전체 사진이 보정 전후로 부드럽게 전환되도록 연출하여 달라진 디테일을 직관적으로 전달",
+    year:         "2026",
+    output:       "웨딩 사진 보정",
+    contribution: "100% 1인 작업",
+    aiVideo:      false,
+    type:         "before-after",
+    sets: [1, 2, 3, 4].map(n => ({
+      beforeCrop: `retouch${n}-before-crop.jpg`,
+      afterCrop:  `retouch${n}-after-crop.jpg`,
+      before:     `retouch${n}-before.jpg`,
+      after:      `retouch${n}-after.jpg`,
+    })),
+  },
+
 };
 
 /* ════════════════════════════════════════════
@@ -2166,12 +2275,13 @@ function openDetail(id) {
   document.getElementById('detail-genre').textContent       = d.genre;
 
   // 타입에 따라 라벨 변경
-  document.querySelector('.detail-text-label').textContent = (d.type === 'scroll' || d.type === 'shorts-pair') ? 'Summary' : 'Game Summary';
+  document.querySelector('.detail-text-label').textContent = (d.type === 'scroll' || d.type === 'shorts-pair' || d.type === 'before-after') ? 'Summary' : 'Game Summary';
   document.getElementById('detail-title').innerHTML         = d.title;
   document.getElementById('detail-summary').innerHTML      = d.summary.replace(/\n/g, '<br>');
   document.getElementById('detail-strategy').innerHTML      = d.strategy.replace(/\n/g, '<br>');
   document.getElementById('detail-year').textContent        = d.year;
-  document.getElementById('detail-output').innerHTML        = d.output.replace(/\n/g, '<br>');
+  document.getElementById('detail-output').innerHTML        = (d.output || '').replace(/\n/g, '<br>');
+  document.getElementById('detail-output-row').style.display = d.output ? '' : 'none';
   document.getElementById('detail-contribution').textContent = d.contribution;
 
   // 기획 참여도_있을 때만 표시
@@ -2195,7 +2305,7 @@ function openDetail(id) {
 
   // 우측 대표 메인 이미지 (숏츠 상세페이지는 상단 대표 이미지 없이 바로 영상 2편으로 시작)
   const hero = document.getElementById('detail-hero');
-  if (d.type === 'shorts-pair') {
+  if (d.type === 'shorts-pair' || d.type === 'before-after') {
     hero.style.display = 'none';
     document.getElementById('detail-hero-caption-area').style.display = 'none';
   } else if (d.mainVideo) {
@@ -2215,6 +2325,33 @@ function openDetail(id) {
   // 이미지 그룹들 생성
   const groupsEl = document.getElementById('detail-groups');
   groupsEl.innerHTML = '';
+
+  // ── before-after 타입: 보정 전후 비교 + 느린 크로스페이드 ──
+  if (d.type === 'before-after') {
+    (d.sets || []).forEach(set => {
+      const wrap = document.createElement('div');
+      wrap.className = 'detail-before-after-wrap';
+      wrap.innerHTML = `
+        <div class="detail-ba-compare">
+          <div class="detail-ba-compare-item">
+            <img src="${set.beforeCrop}" alt="">
+            <span class="detail-ba-compare-label">Before</span>
+          </div>
+          <div class="detail-ba-compare-item">
+            <img src="${set.afterCrop}" alt="">
+            <span class="detail-ba-compare-label">After</span>
+          </div>
+        </div>
+        <div class="detail-ba-morph">
+          <img src="${set.before}" class="ba-before" alt="">
+          <img src="${set.after}" class="ba-after" alt="">
+        </div>
+      `;
+      groupsEl.appendChild(wrap);
+    });
+    activatePage('detail');
+    return;
+  }
 
   // ── shorts-pair 타입: 숏츠 영상 2편을 나란히, 클릭 시 재생 ──
   if (d.type === 'shorts-pair') {
